@@ -10,7 +10,12 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+coverage
 *.local
+
+# Local secrets & agent tooling
+key.pem
+.fast-agent/
 
 # Editor directories and files
 .vscode/*
