@@ -15,7 +15,7 @@ describe('connect command snippets', () => {
     const url = 'http://localhost:3334/mcp?user=demo';
     const snippets = buildConnectSnippets(url);
     const ids = snippets.map((s) => s.id);
-    expect(ids).toEqual(['uvx', 'mcp-connect', 'config-yaml', 'claude-desktop', 'vscode', 'curl']);
+    expect(ids).toEqual(['uvx', 'mcp-connect', 'config-yaml', 'claude-code', 'claude-desktop', 'vscode', 'curl']);
 
     const uvx = snippets.find((s) => s.id === 'uvx')!;
     expect(uvx.code).toContain(`--url ${url}`);

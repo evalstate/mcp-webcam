@@ -117,6 +117,20 @@ mcp:
       args: ["-y", "@llmindset/mcp-webcam"]
 ```
 
+### Claude Code
+
+Register the HTTP endpoint (works for both local and hosted `MCP_HOST` instances, including `?user=<id>` rooms):
+
+```bash
+claude mcp add --transport http webcam http://localhost:3333/mcp
+```
+
+For a specific multi-user room:
+
+```bash
+claude mcp add --transport http webcam "https://webcam.fast-agent.ai/mcp?user=YOUR_ROOM_ID"
+```
+
 ### Claude Desktop (stdio)
 
 Add to `claude_desktop_config.json`:

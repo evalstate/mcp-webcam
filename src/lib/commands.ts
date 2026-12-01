@@ -1,5 +1,5 @@
 export interface ConnectSnippet {
-  id: 'fast-agent' | 'uvx' | 'mcp-connect' | 'config-yaml' | 'claude-desktop' | 'vscode' | 'curl';
+  id: 'fast-agent' | 'uvx' | 'mcp-connect' | 'config-yaml' | 'claude-code' | 'claude-desktop' | 'vscode' | 'curl';
   label: string;
   language: string;
   description: string;
@@ -72,6 +72,13 @@ export function buildConnectSnippets(mcpUrl: string): ConnectSnippet[] {
         '        - name: webcam.message',
         '          wake: true            # wake the idle agent when you press Fire',
       ].join('\n'),
+    },
+    {
+      id: 'claude-code',
+      label: 'Claude Code (HTTP)',
+      language: 'bash',
+      description: 'Register this remote/local HTTP MCP endpoint in Claude Code.',
+      code: `claude mcp add --transport http webcam ${mcpUrl}`,
     },
     {
       id: 'claude-desktop',
