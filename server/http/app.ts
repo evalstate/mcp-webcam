@@ -107,6 +107,22 @@ export function createApp(deps: AppDeps): WebcamApp {
   mountFeedRoute(app, { rooms: deps.rooms });
   mountApiRoutes(app, { rooms: deps.rooms, config: deps.config, version });
 
+  const indexPath = join(uiDir, 'index.html');
+  if (existsSync(uiDir)) {
+    app.get('/mcp', async (c, next) => {
+      const accept = c.req.header('accept') ?? '';
+      const isBrowserHtml =
+        accept.includes('text/html')
+        && !accept.includes('text/event-stream')
+        && !c.req.header('mcp-protocol-version');
+      if (isBrowserHtml && existsSync(indexPath)) {
+        const html = await readFile(indexPath, 'utf8');
+        return c.html(html);
+      }
+      return next();
+    });
+  }
+
   const serverFactory = deps.serverFactory
     ?? createServerFactory({
       rooms: deps.rooms,
@@ -126,7 +142,6 @@ export function createApp(deps: AppDeps): WebcamApp {
       return staticMiddleware(c, next);
     });
 
-    const indexPath = join(uiDir, 'index.html');
     app.get('*', async (c, next) => {
       const p = c.req.path;
       if (p === '/mcp' || p === '/api' || p.startsWith('/api/')) {

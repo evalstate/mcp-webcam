@@ -56,6 +56,9 @@ export function resolveUserId(opts: {
  */
 export function buildUserUrl(currentHref: string, user: string): string {
   const url = new URL(currentHref);
+  if (url.pathname === '/') {
+    url.pathname = '/mcp';
+  }
   if (!user || user === 'default') {
     url.searchParams.delete('user');
   } else {
@@ -88,7 +91,7 @@ export function useUserId(multiUser: boolean) {
     } catch {
       // ignore storage quota errors
     }
-    if (multiUser || user !== 'default') {
+    if (multiUser || user !== 'default' || window.location.pathname === '/') {
       const nextUrl = buildUserUrl(window.location.href, user);
       if (nextUrl !== window.location.href) {
         window.history.replaceState(null, '', nextUrl);

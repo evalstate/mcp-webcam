@@ -33,12 +33,12 @@ describe('user helpers', () => {
     ).toBe('room-aaaaaa');
   });
 
-  it('builds URLs with or without ?user=', () => {
+  it('builds canonical /mcp URLs with or without ?user=', () => {
     expect(buildUserUrl('http://localhost:3334/?mock=1', 'alice')).toBe(
-      'http://localhost:3334/?mock=1&user=alice',
+      'http://localhost:3334/mcp?mock=1&user=alice',
     );
     expect(buildUserUrl('http://localhost:3334/?user=alice&mock=1', 'default')).toBe(
-      'http://localhost:3334/?mock=1',
+      'http://localhost:3334/mcp?mock=1',
     );
   });
 });
