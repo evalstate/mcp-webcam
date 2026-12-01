@@ -89,6 +89,12 @@ export function createApp(deps: AppDeps): WebcamApp {
 
   if (originMiddleware) {
     app.use('/mcp', originMiddleware);
+    app.use('/', async (c, next) => {
+      if (c.req.method === 'GET' || c.req.method === 'HEAD') {
+        return next();
+      }
+      return originMiddleware(c, next);
+    });
     app.use('/api/*', async (c, next) => {
       if (c.req.method === 'GET' || c.req.method === 'HEAD') {
         return next();

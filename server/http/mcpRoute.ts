@@ -117,7 +117,7 @@ export function mountMcpRoute(app: Hono, deps: McpRouteDeps): MountedMcpRoute {
     },
   });
 
-  app.options('/mcp', (c) => {
+  const handleOptions = (c: Context): Response => {
     const origin = c.req.header('origin');
     const headers: Record<string, string> = {
       'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
@@ -131,9 +131,9 @@ export function mountMcpRoute(app: Hono, deps: McpRouteDeps): MountedMcpRoute {
       headers['Vary'] = 'Origin';
     }
     return new Response(null, { status: 204, headers });
-  });
+  };
 
-  app.all('/mcp', async (c) => {
+  const handleMcp = async (c: Context): Promise<Response> => {
     const req = c.req.raw;
     const origin = req.headers.get('origin');
     const user = resolveUser(req);
@@ -180,7 +180,17 @@ export function mountMcpRoute(app: Hono, deps: McpRouteDeps): MountedMcpRoute {
       room.activity.observeHttpResponse(parsed, res.status, res.headers.get('content-type'), req);
     }
     return applyCorsHeaders(res, origin);
-  });
+  };
+
+  app.options('/mcp', handleOptions);
+  app.all('/mcp', handleMcp);
+
+  // Also accept MCP POST/DELETE/OPTIONS at `/` so pasting the browser URL
+  // (e.g. https://webcam.fast-agent.ai/?user=room-xxx) into a client just works,
+  // while GET `/` continues to serve the web UI.
+  app.options('/', handleOptions);
+  app.post('/', handleMcp);
+  app.delete('/', handleMcp);
 
   return {
     close: () => handler.close(),

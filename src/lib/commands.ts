@@ -38,6 +38,7 @@ export function buildConnectSnippets(mcpUrl: string): ConnectSnippet[] {
       _meta: {
         'io.modelcontextprotocol/protocolVersion': '2026-07-28',
         'io.modelcontextprotocol/clientInfo': { name: 'curl', version: '1.0' },
+        'io.modelcontextprotocol/clientCapabilities': {},
       },
     },
   });
