@@ -22,13 +22,15 @@ export interface EventRoomApi {
   revokePoller(pollerId: string): boolean;
   listDescriptors(): EventDescriptor[];
   views(): Pick<T.DashboardState, 'push' | 'pollers' | 'events' | 'config' | 'epoch' | 'headCursor'>;
+  dispose?(): void;
 }
 
 export interface ActivityApi {
   // Worker C — server/state/activity.ts: createActivityTracker(opts)
   observeHttp(o: { message: unknown; legacy: boolean; req: Request; remote?: string }): void;
-  observeHttpResponse(message: unknown, status: number, contentType: string | null): void;
+  observeHttpResponse(message: unknown, status: number, contentType: string | null, req?: Request): void;
   observeStdio(direction: 'in' | 'out', message: unknown, user: string): void;
+  markStdioClosed?(): void;
   identityForRequest(ctx: ServerContext, mcpClientVersion?: { name: string; version: string }): T.ClientIdentity;
   log(kind: T.ActivityKind, summary: string, extra?: Partial<T.ActivityEntry>): void;
   views(): Pick<T.DashboardState, 'callers' | 'activity'>;

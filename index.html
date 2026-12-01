@@ -1,12 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mcp-webcam</title>
+    <title>mcp-webcam · Studio</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('mcp-webcam-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body>
+  <body class="bg-bg text-fg antialiased selection:bg-push/25 selection:text-fg">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

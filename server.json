@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "ai.fast-agent/mcp-webcam",
+  "title": "WebCam",
+  "description": "Access and share your webcam, take screenshots, and stream MCP Events! Visit webcam.fast-agent.ai",
+  "version": "0.3.0",
+  "packages": [
+    {
+      "mcpName": "mcp-webcam",
+      "registryType": "npm",
+      "identifier": "@llmindset/mcp-webcam",
+      "version": "0.3.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://webcam.fast-agent.ai/mcp?user={userId}",
+      "headers": [
+        {
+          "name": "X-User-ID",
+          "value": "{userId}",
+          "description": "User identifier for multi-user mode",
+          "placeholder": "myuser123",
+          "variables": {
+            "userId": {
+              "description": "Your unique user ID for the webcam session",
+              "placeholder": "myuser123",
+              "isRequired": true,
+              "isSecret": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
